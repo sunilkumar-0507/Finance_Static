@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { services } from "@/lib/services";
-import { formattedAddress, site } from "@/lib/site";
+import { directionsUrl, formattedAddress, site, whatsappUrl } from "@/lib/site";
 
 const company = [
   { label: "About Us", href: "/about" },
@@ -29,8 +29,18 @@ export function Footer() {
           {(site.contact.phone || site.contact.email || address) && (
             <address className="mt-6 space-y-1.5 text-[0.95rem] not-italic text-ink">
               {address && <p className="text-muted">{address}</p>}
+              {address && (
+                <p>
+                  <a href={directionsUrl()} target="_blank" rel="noopener noreferrer" className="font-semibold text-violet-700 hover:underline">
+                    Get directions
+                  </a>
+                </p>
+              )}
               {site.contact.phone && (
                 <p><a href={`tel:${site.contact.phoneHref}`} className="hover:underline">{site.contact.phone}</a></p>
+              )}
+              {site.contact.whatsapp && (
+                <p><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="hover:underline">WhatsApp us</a></p>
               )}
               {site.contact.email && (
                 <p><a href={`mailto:${site.contact.email}`} className="hover:underline">{site.contact.email}</a></p>

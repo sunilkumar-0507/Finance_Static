@@ -1,5 +1,5 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { formattedAddress, site } from "@/lib/site";
+import { formattedAddress, site, whatsappUrl } from "@/lib/site";
 
 /** Lists only the contact channels that have been configured in lib/site.ts. */
 export function ContactDetails({ className = "" }: { className?: string }) {
@@ -14,8 +14,8 @@ export function ContactDetails({ className = "" }: { className?: string }) {
       icon: MessageCircle,
       label: "WhatsApp",
       value: (
-        <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:underline">
-          Message us on WhatsApp
+        <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="hover:underline">
+          Chat with us on WhatsApp
         </a>
       ),
     },

@@ -64,11 +64,17 @@ export default function PrivacyPolicyPage() {
               <li>Government, regulatory or law enforcement authorities, where required by law.</li>
             </ul>
 
-            <h2>Enquiries sent through WhatsApp or email</h2>
+            <h2>Enquiries sent through this website</h2>
             <p>
-              The enquiry form on this website prepares a message that you send to us through WhatsApp or your email application.
-              The form itself does not store your information. Messages you send are also subject to the privacy terms of the
-              service you use to send them.
+              When you submit the enquiry form, the details you enter (your name, mobile number, the service you are interested in
+              and your message) are delivered to our email inbox through FormSubmit, a third-party form delivery service. We use
+              these details only to respond to your enquiry. The website itself does not store them.
+            </p>
+
+            <h2>Map</h2>
+            <p>
+              Our contact page shows an embedded Google Map of our office. When it loads, Google may collect information in line
+              with its own privacy policy. The &ldquo;Get directions&rdquo; link opens Google Maps.
             </p>
 
             <h2>Retention and security</h2>
@@ -86,7 +92,7 @@ export default function PrivacyPolicyPage() {
 
             <h2>Cookies</h2>
             <p>
-              This website does not use advertising or tracking cookies. If analytics are added in future, this policy will be
+              This website does not set advertising or tracking cookies of its own. The embedded Google Map may set cookies controlled by Google. If analytics are added in future, this policy will be
               updated to describe them.
             </p>
 

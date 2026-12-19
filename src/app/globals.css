@@ -131,6 +131,7 @@ main > section:first-of-type .hero-actions { animation: rise 0.8s 0.32s cubic-be
 .hero-photo img { animation: settle 1.4s 0.1s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
 .hero-photo-late, .hero-photo-late img { animation-delay: 0.3s; }
 .eyebrow::before { transform-origin: left; animation: draw 0.9s 0.2s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.whatsapp-fab { animation: rise 0.6s 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

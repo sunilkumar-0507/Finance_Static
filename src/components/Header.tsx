@@ -7,7 +7,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { services } from "@/lib/services";
-import { site } from "@/lib/site";
+import { site, whatsappUrl } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/WhatsApp";
 
 const before = [
   { label: "Home", href: "/" },
@@ -110,11 +111,6 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
-          {site.contact.phone && (
-            <a href={`tel:${site.contact.phoneHref}`} className="hidden items-center gap-2 text-sm font-semibold text-ink xl:inline-flex">
-              <Phone aria-hidden className="size-4 text-violet-600" /> {site.contact.phone}
-            </a>
-          )}
           <Link
             href="/contact"
             className="inline-flex min-h-12 items-center rounded-sm bg-violet-600 px-6 text-[0.95rem] font-semibold text-white transition-all duration-300 hover:-translate-y-px hover:bg-violet-700 hover:shadow-[0_8px_20px_-8px_rgb(112_25_214/0.6)]"
@@ -195,6 +191,11 @@ export function Header() {
                 {site.contact.phone && (
                   <a href={`tel:${site.contact.phoneHref}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-line-strong font-semibold">
                     <Phone aria-hidden className="size-4" /> Call {site.contact.phone}
+                  </a>
+                )}
+                {site.contact.whatsapp && (
+                  <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-line-strong font-semibold">
+                    <WhatsAppIcon className="size-4 text-[#1FA855]" /> Chat on WhatsApp
                   </a>
                 )}
               </motion.div>

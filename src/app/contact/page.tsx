@@ -1,14 +1,15 @@
 import { ContactDetails } from "@/components/ContactDetails";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { LocationMap } from "@/components/LocationMap";
 import { PageHeader } from "@/components/PageHeader";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { pageMetadata } from "@/lib/metadata";
-import { formattedAddress, site } from "@/lib/site";
+import { directionsUrl, formattedAddress } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Contact Us",
   description:
-    "Contact ASR Finance about gold, car, bike, personal or business finance. Send an enquiry online, call us, or visit us in person.",
+    "Contact ASR Finance in T. Nagar, Chennai about gold, car, bike, personal or business finance. Send an enquiry, call us, or get directions to our office.",
   path: "/contact",
 });
 
@@ -39,7 +40,7 @@ export default function ContactPage() {
             <ContactDetails />
             {address && (
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${address}`)}`}
+                href={directionsUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-block text-[0.95rem] font-semibold text-ink underline underline-offset-4"
@@ -63,6 +64,8 @@ export default function ContactPage() {
           </aside>
         </div>
       </section>
+
+      <LocationMap />
     </>
   );
 }
