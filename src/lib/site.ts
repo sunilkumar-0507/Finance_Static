@@ -9,7 +9,7 @@
  * names here unless the client has supplied them in writing.
  */
 
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.example.com";
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://asrfinancegroups.com";
 
 export const site = {
   name: "ASR Finance",
@@ -47,8 +47,15 @@ export const site = {
 
 export const hasContact = Boolean(site.contact.phone || site.contact.email || site.contact.whatsapp);
 
+/**
+ * Full URL for a path. Page paths get a trailing slash to match the static
+ * export (trailingSlash: true), e.g. /about -> https://domain/about/.
+ * File paths such as /images/logo.jpg are left as they are.
+ */
 export function absoluteUrl(path = "/") {
-  return `${site.url}${path === "/" ? "" : path}`;
+  if (path === "/") return `${site.url}/`;
+  const isFile = /\.[a-z0-9]+$/i.test(path);
+  return `${site.url}${isFile || path.endsWith("/") ? path : `${path}/`}`;
 }
 
 export function formattedAddress() {

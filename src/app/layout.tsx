@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title: { default: `${site.name} | Gold, Vehicle, Personal and Business Finance`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: site.url },
+  alternates: { canonical: `${site.url}/` },
   openGraph: { type: "website", siteName: site.name, locale: site.locale, url: site.url },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },

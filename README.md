@@ -115,8 +115,33 @@ and the Schema Markup Validator (https://validator.schema.org).
 Also recommended: create a **Google Business Profile** for the office, using the same name, address and phone number as
 in `site.ts`.
 
-## 6. Deployment
+## 6. Deployment (Hostinger)
 
-The site is fully static at build time and runs on any Next.js host (Vercel, Netlify, or a Node server with
-`npm run build && npm start`). On Vercel, import the project and add the environment variables from `.env.example`
-under **Settings → Environment Variables**.
+The site is a **static export** (`output: "export"` in `next.config.ts`). `npm run build` writes a plain
+HTML/CSS/JS website to the `out/` folder, which any web host can serve. No Node.js server is needed.
+
+### Build
+
+1. Create `.env.local` with the live domain (exactly as it will be used, no trailing slash):
+
+   ```
+   NEXT_PUBLIC_SITE_URL=https://www.your-domain.in
+   ```
+
+2. Run `npm run build`. The finished site is in `out/`.
+
+### Upload with Hostinger File Manager
+
+1. hPanel → **Websites** → your site → **File Manager**, then open `public_html`.
+2. Delete Hostinger's placeholder `default.php` / `index.php` if present.
+3. Upload a zip of the **contents** of `out/` (not the `out` folder itself), then right-click → **Extract** into
+   `public_html`. `index.html`, `.htaccess`, `_next/` and `images/` must sit directly inside `public_html`.
+4. Turn on **SSL** for the domain in hPanel (free). The included `.htaccess` then redirects all visits to HTTPS.
+
+`.htaccess` is a hidden file. If you cannot see it in File Manager, enable *Show hidden files* in its settings.
+
+### Images
+
+Hostinger cannot resize images on request, so photos are pre-resized into `public/images/sized/` and
+`src/lib/image-loader.ts` picks the right size. After adding or replacing a photo in `public/images/`, run
+`python scripts/make-image-sizes.py` before building.
