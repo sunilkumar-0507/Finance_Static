@@ -5,7 +5,7 @@ import { CheckCircle2, ChevronDown, Loader2, Send } from "lucide-react";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "activation";
 
 /**
  * Enquiry form. Each submission is emailed to ASR Finance through FormSubmit
@@ -29,13 +29,14 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
 
     const name = String(data.get("name")).trim();
     const phone = String(data.get("phone")).trim();
+    const email = String(data.get("email")).trim();
     const service = String(data.get("service")) || "Not sure yet";
     const message = String(data.get("message")).trim() || "-";
     const subject = `Website enquiry – ${service} – ${name}`;
 
     setMailto(
       `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-        `Name: ${name}\nPhone: ${phone}\nService: ${service}\nMessage: ${message}`,
+        `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nService: ${service}\nMessage: ${message}`,
       )}`,
     );
     setStatus("sending");
@@ -47,6 +48,8 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
         body: JSON.stringify({
           Name: name,
           "Mobile number": phone,
+          // FormSubmit uses the "email" field as the reply-to address.
+          email,
           Service: service,
           Requirement: message,
           _subject: subject,
@@ -54,11 +57,18 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
           _captcha: "false",
         }),
       });
-      const json = (await res.json().catch(() => ({}))) as { success?: string | boolean };
-      if (!res.ok || String(json.success) !== "true") throw new Error("Delivery failed");
+      const json = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      if (String(json.success) !== "true") {
+        if (/activat/i.test(json.message || "")) {
+          setStatus("activation");
+          return;
+        }
+        throw new Error(json.message || `Delivery failed (${res.status})`);
+      }
       form.reset();
       setStatus("sent");
-    } catch {
+    } catch (err) {
+      console.warn("Enquiry could not be delivered:", err);
       setStatus("error");
     }
   }
@@ -101,6 +111,10 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
         <input id="enq-phone" name="phone" type="tel" required inputMode="tel" autoComplete="tel" pattern="[0-9+\s\-]{10,15}" className={field} placeholder="10-digit mobile number" />
       </div>
       <div className="sm:col-span-2">
+        <label htmlFor="enq-email" className={label}>Email address</label>
+        <input id="enq-email" name="email" type="email" required autoComplete="email" inputMode="email" className={field} placeholder="you@example.com" />
+      </div>
+      <div className="sm:col-span-2">
         <label htmlFor="enq-service" className={label}>Service you are interested in</label>
         <div className="relative">
           <select id="enq-service" name="service" defaultValue={defaultService} className={`${field} appearance-none pr-10`}>
@@ -141,6 +155,15 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
           )}
         </button>
       </div>
+      {status === "activation" && (
+        <p role="alert" className="border-l-4 border-violet-600 bg-violet-50 p-4 text-sm leading-relaxed text-ink sm:col-span-2">
+          The enquiry form is being set up and is not accepting messages yet. Please call us on{" "}
+          <a href={`tel:${site.contact.phoneHref}`} className="font-semibold underline underline-offset-2">{site.contact.phone}</a>{" "}
+          or{" "}
+          <a href={mailto} className="font-semibold underline underline-offset-2">send it by email</a>.
+          {/* For the site owner: open the "Activate Form" email from FormSubmit in {site.contact.email} and click the link. */}
+        </p>
+      )}
       {status === "error" && (
         <p role="alert" className="text-sm leading-relaxed text-red-700 sm:col-span-2">
           Sorry, your enquiry could not be sent just now. Please call us on{" "}
