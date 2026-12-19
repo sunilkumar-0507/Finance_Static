@@ -66,9 +66,10 @@ export default function PrivacyPolicyPage() {
 
             <h2>Enquiries sent through this website</h2>
             <p>
-              When you submit the enquiry form, the details you enter (your name, mobile number, email address, the service you are interested in
-              and your message) are delivered to our email inbox through FormSubmit, a third-party form delivery service. We use
-              these details only to respond to your enquiry. The website itself does not store them.
+              When you use the enquiry form, it prepares an email to us containing the details you enter (your name, mobile
+              number, email address, the service you are interested in and your message). The email is sent from your own email
+              application when you press Send there. The website itself does not store or transmit these details. We use them
+              only to respond to your enquiry.
             </p>
 
             <h2>Map</h2>

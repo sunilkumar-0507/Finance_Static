@@ -26,14 +26,6 @@ export const site = {
     email: "asrfinancegroups@gmail.com",
   },
 
-  /**
-   * Where the enquiry form is delivered. FormSubmit (formsubmit.co) is a free
-   * service that emails each submission to the address in the URL; no server
-   * or account is needed. The very first submission sends an activation email
-   * to that inbox, which must be confirmed once. After activation FormSubmit
-   * also offers a random alias that can replace the email in this URL.
-   */
-  enquiryEndpoint: "https://formsubmit.co/ajax/asrfinancegroups@gmail.com",
 
   address: {
     street: "1, N Usman Rd, Thillaiganga Nagar, T. Nagar",
